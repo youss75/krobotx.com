@@ -1,8 +1,7 @@
-# K Robotics X
+# K Robotics X · K–01
 
-[Open the site](https://krobotx.com/) · [English](https://krobotx.com/?lang=en)
+[Français](https://krobotx.com/) · [English](https://krobotx.com/?lang=en)
 
-Site bilingue de présentation du projet K–01. Ouvrir `index.html` dans un navigateur moderne. Aucun outil de compilation ni service tiers requis.
+Site statique bilingue sur GitHub Pages. Les portraits de marque sont des visuels conceptuels créés par IA. Le film est une illustration 3D originale avec musique synthétisée. Les mesures indiquées sont issues du banc numérique de K Robotics X sur la plateforme RP1 de RoboParty.
 
-La main est un visuel de marque créé avec une IA générative. L’animation est une illustration originale programmée pour ce site.
-
+Les formulaires transmettent les demandes à un service Cloudflare distinct. Aucun message, mot de passe ou jeton ne doit être ajouté à ce dépôt.

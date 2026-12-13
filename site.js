@@ -1,110 +1,97 @@
 'use strict';
-const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
-const menu=$('.menu'),nav=$('nav'),audio=$('.audio'),run=$('#run');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let en=false,playing=!reduced.matches,phase=1,time=1,ctx,gain;
-function labels(){
-  const on=audio.getAttribute('aria-pressed')==='true';
-  $('#audioText').textContent=en?(on?'Sound off':'Sound on'):(on?'Couper le son':'Activer le son');
-  run.setAttribute('aria-label',playing?'Pause':(en?'Play':'Lecture'));
-  run.querySelector('use').setAttribute('href',playing?'#pause':'#play');
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const form=$('#lead'),movie=$('#movie'),video=$('video'),privacy=$('#privacy'),menu=$('#menu'),nav=$('nav');
+const endpoint='https://krobotx-contact.you-b50.workers.dev/contact';
+let available=false,checking=true;
+async function checkIntake(){
+ try{
+  const result=await fetch(endpoint,{method:'HEAD',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6000)});
+  available=result.status===405;
+ }catch{available=false}
+ checking=false;refresh();
+}
+const paths={
+ invest:[['Rencontrer l’équipe','Nous cherchons des partenaires pour financer et industrialiser le premier prototype. Parlons des résultats, des risques techniques et du prochain essai à financer.','Fonds ou profil d’investisseur','Fonds industriel, investisseur indépendant…','Que souhaitez-vous approfondir ?','Vos priorités et les sujets à aborder lors d’un échange.','Demander un échange'],
+ ['Meet the team','We are seeking partners to fund and build the first physical prototype. Let’s discuss our results, technical risks and the next test to finance.','Fund or investor profile','Industrial fund, angel investor…','What would you like to discuss?','Your priorities and questions for the team.','Request a conversation']],
+ client:[['Proposer un cas d’usage','Quel trajet répétitif aimeriez-vous confier à un humanoïde dans votre atelier ? Vos contraintes guideront nos futurs essais. K–01 est en développement, sans précommande.','Entreprise ou secteur','Industrie, logistique, recherche…','Quelle tâche imaginez-vous pour K–01 ?','Décrivez le lieu, les gestes et le résultat attendu.','Proposer mon projet'],
+ ['Suggest a use case','Which repetitive route in your facility could a humanoid take on? Your constraints will shape future trials. K–01 is in development and is not open for pre-orders.','Company or sector','Manufacturing, logistics, research…','What task do you have in mind for K–01?','Describe the space, the movements and the desired outcome.','Submit my idea']],
+ career:[['Candidature spontanée','Vous aimez comprendre pourquoi un robot rate son premier pas ? Parlez-nous d’un projet en mécatronique, simulation ou logiciel embarqué et de votre contribution.','Domaine et type de collaboration','Robotique, stage en simulation…','Sur quoi avez-vous travaillé ?','Décrivez une réalisation. Vous pouvez ajouter un lien vers votre portfolio.','Envoyer ma candidature'],
+ ['Introduce yourself','Curious about why a robot misses its first step? Tell us about a project in mechatronics, simulation or embedded systems and how you contributed.','Discipline and type of role','Robotics, simulation internship…','What have you worked on?','Describe a project. You can include a portfolio link.','Send my application']],
+ privacy:[['Exercer mes droits','Pour une demande relative à vos données, indiquez l’adresse e-mail utilisée lors de votre premier contact.','Objet de votre demande','Accès, rectification, suppression…','Votre demande','Si possible, précisez la référence de votre message.','Envoyer ma demande'],
+ ['Exercise my rights','For a request concerning your data, use your original contact email.','Type of request','Access, correction, erasure…','Your request','Please include your message reference if available.','Send request']]
+};
+const routes={'#investisseurs':'invest','#clients':'client','#carrieres':'career','#donnees':'privacy','#participer':'client'};
+let en=new URLSearchParams(location.search).get('lang')==='en',kind=routes[location.hash]||'client',busy=false;
+const tr=(a,b)=>en?b:a;
+function refresh(){
+ const [title,reason,d,dp,m,mp,submit]=paths[kind][+en];
+ $('#subject').textContent=title;$('#reason').textContent=reason;
+ $('#detailLabel').textContent=d;form.elements.detail.placeholder=dp;
+ $('#messageLabel').textContent=m;form.elements.message.placeholder=mp;
+ $('#sendLabel').textContent=busy?tr('Envoi…','Sending…'):checking?tr('Vérification…','Checking…'):available?submit:tr('Copier mon message','Copy my message');
+ $('.send').disabled=busy||checking;
+ $('#offline').hidden=available||checking;
+ $('#offline').textContent=tr('Envoi temporairement indisponible. Copiez votre message pour le conserver et réessayez plus tard. Aucune donnée du formulaire ne sera transmise.','Submissions are temporarily unavailable. Copy your message and try again later. Your form data will not be sent.');
+ form.elements.consent.required=available;
+ $('.consent').hidden=!available;
+
+ all('[data-kind]').forEach(a=>a.setAttribute('aria-current',String(a.dataset.kind===kind)));
+}
+function clearResult(){$('#thanks').hidden=true;form.hidden=false;$('#subject').hidden=false;$('#error').textContent=''}
+const drafts={};
+function route(scroll=true){
+ let next=routes[location.hash];if(!next||busy)return;
+ if(next!==kind){
+  drafts[kind]=[form.elements.detail.value,form.elements.message.value];
+  kind=next;[form.elements.detail.value,form.elements.message.value]=drafts[kind]||['',''];form.elements.consent.checked=false;clearResult();
+ }
+ refresh();if(scroll)$('#participer').scrollIntoView();
+}
+function lang(){
+ document.documentElement.lang=en?'en':'fr';all('[data-en]').forEach(n=>n.textContent=n.dataset[en?'en':'fr']);
+ all('.tools [lang]').forEach(n=>n.setAttribute('aria-pressed',String(n.lang===document.documentElement.lang)));
+ document.title=tr('K–01 · Robotique humanoïde','K–01 · Humanoid robotics')+' | K Robotics X';
+ if(video.textTracks[0])video.textTracks[0].mode=en?'showing':'disabled';refresh();
 }
 all('[data-en]').forEach(n=>n.dataset.fr=n.textContent);
-function language(lang){
-  en=lang==='en';document.documentElement.lang=lang;
-  all('[data-en]').forEach(n=>n.textContent=n.dataset[lang]);
-  all('.lang button').forEach(n=>n.setAttribute('aria-pressed',String(n.lang===lang)));
-  document.title='K Robotics X — '+(en?'The first gesture':'Le premier geste');
-  labels();
-}
-all('.lang button').forEach(n=>n.onclick=()=>language(n.lang));
-language(new URLSearchParams(location.search).get('lang')==='en'?'en':'fr');
-function toggle(open){
-  menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);
-}
+all('.tools [lang]').forEach(n=>n.onclick=()=>{en=n.lang==='en';let u=new URL(location.href);if(en)u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u);lang()});
+function toggle(b){nav.classList.toggle('open',b);menu.setAttribute('aria-expanded',String(b))}
 menu.onclick=()=>toggle(!nav.classList.contains('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}});
-function stopAudio(){
-  if(!ctx)return;
-  const old=ctx;gain.gain.setTargetAtTime(0,old.currentTime,.07);
-  setTimeout(()=>old.close(),480);ctx=null;audio.setAttribute('aria-pressed','false');labels();
-}
-audio.onclick=async()=>{
-  if(ctx){stopAudio();return}
-  try{
-    ctx=new (window.AudioContext||window.webkitAudioContext)();
-    gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination);
-    [110,164.81,220.3,277.18,329.63,493.88,659.25].forEach((hz,i)=>{
-      const tone=ctx.createOscillator(),level=ctx.createGain(),lfo=ctx.createOscillator(),depth=ctx.createGain();
-      tone.frequency.value=hz;level.gain.value=.18/(i+1);depth.gain.value=level.gain.value*.91;lfo.frequency.value=.036+i*.019;
-      lfo.connect(depth).connect(level.gain);tone.connect(level).connect(gain);tone.start();lfo.start();
-    });
-    gain.gain.linearRampToValueAtTime(.32,ctx.currentTime+1);
-    audio.setAttribute('aria-pressed','true');labels();await ctx.resume();
-  }catch{stopAudio();audio.hidden=true;audio.style.display='none'}
+all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+ if(privacy.open)privacy.close();
+ if(routes[a.hash]){e.preventDefault();if(busy)return;if(location.hash!==a.hash)history.pushState(null,'',a.hash);route(!a.dataset.kind)}
+}));
+window.addEventListener('hashchange',()=>route());lang();checkIntake();if(routes[location.hash])route();
+$('.film').onclick=()=>{movie.showModal();video.currentTime=0;video.play().catch(()=>{})};
+movie.onclose=()=>video.pause();
+all('.privacyLink').forEach(b=>b.onclick=()=>privacy.showModal());
+all('dialog').forEach(d=>{d.querySelector('.close').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d&&!(e.clientX>=d.offsetLeft&&e.clientX<=d.offsetLeft+d.offsetWidth&&e.clientY>=d.offsetTop&&e.clientY<=d.offsetTop+d.offsetHeight))d.close()})});
+$('#again').onclick=()=>{clearResult();form.elements.name.focus()};
+form.onsubmit=async e=>{
+ e.preventDefault();if(busy)return;
+ const payload=Object.fromEntries(new FormData(form));payload.kind=kind;payload.consent=form.elements.consent.checked;
+ const problem=$('#error');problem.textContent='';
+ if(payload.message.trim().length<10){problem.textContent=tr('Écrivez au moins 10 caractères.','Enter at least 10 characters.');form.elements.message.focus();return}
+ if(!available){
+  try{await navigator.clipboard.writeText([$('#subject').textContent,payload.name,payload.email,payload.detail,payload.message].join('\n'));problem.textContent=tr('Copié sur votre appareil. Aucun envoi effectué.','Copied to your device. Nothing was sent.')}
+  catch{form.elements.message.select();problem.textContent=tr('Copiez votre texte manuellement. Aucun envoi effectué.','Copy the text manually. Nothing was sent.')}
+  return;
+ }
+ busy=true;refresh();const group=kind;Array.from(form.elements).forEach(n=>n.disabled=true);
+ const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),16000);
+ try{
+ const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal});
+ if(res.status===429)throw Error('wait');
+ if(res.status===400)throw Error('fields');
+ const data=await res.json();
+ if(res.status!==201||data.ok!==true||!data.id)throw Error('service');
+ if(kind!==group){drafts[group]=['',''];return}
+ form.reset();delete drafts[group];form.hidden=true;$('#subject').hidden=true;
+ $('#thanks').hidden=false;$('#ref').textContent=tr('Votre référence · ','Your reference · ')+data.id.slice(0,8);$('#thanks').focus();
+ }catch(err){
+ problem.textContent=err.message==='wait'?tr('Patientez quelques secondes avant de réessayer.','Please wait a few seconds and try again.'):err.message==='fields'?tr('Vérifiez les champs avant de réessayer.','Please check the fields and try again.'):tr('Envoi non confirmé. Votre texte est conservé sur cette page. Réessayez dans un instant.','Submission unconfirmed. Your text is still on this page. Please try again shortly.');
+ }finally{clearTimeout(timeout);busy=false;Array.from(form.elements).forEach(n=>n.disabled=false);refresh()}
 };
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio()});
-// Original point study. Coordinates are illustrative, independent of any robot model.
-const canvas=$('canvas'),g=canvas.getContext('2d'),{sin,cos,PI}=Math;
-let inView=false,prev=0,frame=0;
-function draw(t){
-  g.clearRect(0,0,760,810);
-  const a=phase===0?0:phase===1?1:(.5+.5*cos(Math.min(PI,Math.max(0,t%7-1)*1.3)));
-  const beat=phase===2?Math.min(t%7,3.55)*4.2:t*4.2;
-  const h=352+6*a*cos(beat*2)+2*sin(t*2),roll=sin(beat)*a;
-  function project([x,y,z]){return [373+x*.85+z*.63,y+z*.12-x*.075]}
-  function point(p,r,color){const [x,y]=project(p);g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,PI*2);g.fill()}
-  function limb(A,B,r,s,side,hot=false){
-    const C=project(A),D=project(B);
-    g.strokeStyle=hot?'#ff814fc9':'#efefed80';g.lineWidth=1.3;
-    g.beginPath();g.moveTo(...C);g.lineTo(...D);g.stroke();
-    const length=Math.hypot(...B.map((v,i)=>v-A[i])),count=Math.ceil(length/5);
-    for(let i=0;i<=count;i++){
-      const u=i/count,w=(r+(s-r)*u)*(.78+.22*sin(u*PI));
-      const [x,y,z]=A.map((v,k)=>v+u*(B[k]-v));
-      for(let j=0;j<24;j++){
-        const theta=PI*j/12+i*.054;
-        const alpha=(side<0?.45:1)*(.48+.42*sin(theta));
-        point([x+cos(theta)*w,y,z+sin(theta)*w*.88],1.38,(hot?'rgba(255,136,68,':'rgba(242,243,243,')+alpha+')');
-      }
-    }
-    point(A,4.2,hot?'#ff752e':'#f8f6f0');point(B,3.7,hot?'#ff752e':'#eee');
-  }
-  g.save();g.translate(373,691);g.scale(1,.27);
-  for(let i=1;i<6;i++){g.beginPath();g.arc(0,0,i*51,0,PI*2);g.strokeStyle='rgba(255,174,113,'+(.34-i*.054)+')';g.lineWidth=1.7;g.stroke()}g.restore();
-  const hip=[0,h,roll*12],neck=[14,h-186,0];
-  limb(hip,[8,h-104,0],62,79,1);limb([8,h-104,0],neck,79,32,1);limb(neck,[16,h-210,0],23,24,1);
-  for(let j=0;j<=24;j++){
-    const u=j/24,r=Math.sqrt(Math.max(0,1-(2*u-1)**2));
-    for(let k=0;k<34;k++){
-      const l=k*PI/17+j*.04;point([19+r*50*cos(l),h-311+108*u,r*39*sin(l)],1.55,'rgba(239,235,230,'+(.56+.37*sin(l))+')');
-    }
-  }
-  for(const side of [-1,1]){
-    const swing=side*roll,lift=a*Math.max(0,side*cos(beat));
-    const H=[0,h,side*46+roll*12],F=[swing*116,659-53*lift,side*43];
-    const bend=Math.sqrt(Math.max(0,167**2-((F[1]-h)**2+F[0]**2)/4));
-    const K=[F[0]/2+bend,(h+F[1])/2-bend*F[0]/(F[1]-h),side*49];
-    const S=[14,h-157,side*79],E=[12-52*swing,h-34,side*95],W=[56-96*swing,h+77-20*swing,side*101];
-    limb(S,E,29,19,side);limb(E,W,22,12,side);limb(W,[W[0]+5,W[1]+42,W[2]],16,11,side);
-    limb(H,K,39,26,side,side===1);limb(K,F,29,14,side,side===1);
-    limb([F[0]-19,F[1]+11,F[2]],[F[0]+61,F[1]+24+lift*9,F[2]],19,20,side,side===1);
-  }
-}
-function tick(now){
-  if(!playing||!inView)return;
-  time+=prev?Math.min(.066,(now-prev)/1000):0;prev=now;draw(time);frame=requestAnimationFrame(tick);
-}
-function schedule(){
-  cancelAnimationFrame(frame);prev=0;labels();draw(time);
-  if(inView&&playing)frame=requestAnimationFrame(tick);
-}
-new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;schedule()}).observe(canvas);
-run.onclick=()=>{playing=!playing;if(phase===2&&time>=3.55)time=0;schedule()};
-all('[data-phase]').forEach(b=>b.onclick=()=>{
-  phase=Number(b.dataset.phase);time=phase===2&&(!playing||reduced.matches)?3.55:phase===1?1:0;
-  all('[data-phase]').forEach((n,i)=>n.setAttribute('aria-pressed',String(i===phase)));
-  all('.studyText p').forEach((p,i)=>p.hidden=i!==phase);schedule();
-});
-reduced.addEventListener('change',()=>{playing=!reduced.matches;schedule()});

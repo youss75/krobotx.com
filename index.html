@@ -1,92 +1,91 @@
 <!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#040404">
-<title>K Robotics X — Le premier geste</title>
-<meta name="description" content="Découvrez K–01, le premier projet de robotique humanoïde de K Robotics X. Une recherche sur l’équilibre, la marche et l’arrêt.">
-<link rel="canonical" href="https://krobotx.com/">
-<meta property="og:url" content="https://krobotx.com/">
-<meta property="og:site_name" content="K Robotics X">
-<meta property="og:image:alt" content="Une main robotique s’approche d’une étincelle orange.">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:type" content="website">
-<meta property="og:title" content="K Robotics X — Le premier geste">
-<meta property="og:description" content="K–01, un projet de robotique humanoïde.">
-<meta property="og:image" content="https://krobotx.com/hand.webp">
-<link rel="icon" type="image/svg+xml" href="./icon.svg">
-<link rel="preload" as="image" href="./hand.webp">
-<link rel="stylesheet" href="./style.css">
-<script defer src="./site.js"></script>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
-<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7.5 4.5 20 12 7.5 19.5Z"/></symbol>
-<symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></symbol>
-</defs></svg>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K–01 · Robotique humanoïde | K Robotics X</title>
+<meta name="description" content="Découvrez K–01, le premier projet humanoïde de K Robotics X. Regardez le film, proposez un usage, rencontrez l’équipe ou envoyez votre candidature.">
+<meta name="theme-color" content="#0a0a0a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://krobotx-contact.you-b50.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://krobotx.com/"><link rel="alternate" hreflang="en" href="https://krobotx.com/?lang=en">
+<meta property="og:type" content="website"><meta property="og:url" content="https://krobotx.com/"><meta property="og:site_name" content="K Robotics X">
+<meta property="og:title" content="K–01 · Le premier pas de K Robotics X"><meta property="og:description" content="Découvrez notre projet humanoïde et participez à son développement.">
+<meta property="og:image" content="https://krobotx.com/vision.webp"><meta property="og:image:alt" content="Portrait conceptuel d’un humanoïde K Robotics X">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="vision.webp" as="image"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script>
+</head><body>
+<svg class="defs" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6.5 3.9Q6.5 2.8 7.6 3.4L21 11.5Q21.7 12 21 12.5L7.6 20.6Q6.5 21.2 6.5 20.1Z" fill="currentColor"/></symbol></defs></svg>
 <main>
-<section class="hero" id="accueil">
- <div class="art"><img src="hand.webp" alt="" width="1672" height="941" fetchpriority="high"><i></i></div>
- <header>
-  <a class="brand" href="#accueil"><img src="logo.svg" width="172" height="26" alt="K Robotics X"></a>
-  <nav id="nav" aria-label="Menu">
-   <a href="#projet" data-en="Project">Le projet</a>
-   <a href="#mouvement" data-en="Motion study">Le mouvement</a>
-   <a href="#questions" data-en="Questions">Questions</a>
-  </nav>
-  <div class="lang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
-   <button lang="fr" aria-label="Français" aria-pressed="true">FR</button><span>/</span><button lang="en" aria-label="English" aria-pressed="false">EN</button>
-  </div>
-  <button class="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
- </header>
- <div class="intro">
-  <div class="label"><b></b><span data-en="Humanoid robotics">Robotique humanoïde</span></div>
-  <h1><span data-en="The first">Le premier</span><br><span data-en="gesture">geste</span><em>.</em></h1>
-  <p data-en="Meet K–01, our first humanoid research project. We’re starting with balance and the mechanics of walking.">Avec K–01, notre premier projet humanoïde, nous explorons les mécanismes de l’équilibre et de la marche.</p>
-  <a class="cta" href="#projet"><span data-en="Discover K–01">Découvrir K–01</span><svg aria-hidden="true"><use href="#down"/></svg></a>
- </div>
- <div class="controls">
- <button class="audio" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="audioText">Activer le son</span></button>
- <a href="#mouvement" class="watch"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Explore motion">Voir le mouvement</span></a>
- </div>
+<section id="accueil" class="hero">
+<img class="portrait" src="vision.webp" width="1672" height="941" alt="" fetchpriority="high">
+<header>
+<a href="#accueil" class="brand"><img src="logo.svg" width="182" height="28" alt="K Robotics X"></a>
+<nav id="nav" aria-label="Menu">
+<a href="#projet" data-en="Project">Le projet</a>
+<a href="#investisseurs" data-en="Investors">Investisseurs</a>
+<a href="#clients" data-en="Future clients">Futurs clients</a>
+<a href="#carrieres" data-en="Careers">Carrières</a>
+</nav>
+<div class="tools"><button lang="fr" aria-label="Français" aria-pressed="true">FR</button><span>/</span><button lang="en" aria-label="English">EN</button>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button></div>
+</header>
+<div class="copy">
+<div class="eyebrow"><i></i><span data-en="Humanoid robotics">Robotique humanoïde</span></div>
+<h1>K–01</h1>
+<p data-en="Our first humanoid is taking shape. Help us bring it from simulation to the workshop.">Notre premier humanoïde prend forme. Avec vous, passons de la simulation à l’atelier.</p>
+<div class="calls"><button class="pill film"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Watch the film">Voir le film</span><small>00:20</small></button>
+<a class="join" href="#participer"><span data-en="Get involved">Participer au projet</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</div>
+<div class="caption"><a href="#projet"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-en="Explore K–01">Découvrir K–01</span></a><span data-en="Concept art">Visuel conceptuel</span></div>
 </section>
-<section class="project" id="projet">
- <div class="label"><b></b><span data-en="Project K–01">Projet K–01</span></div>
- <div>
- <h2 data-en="Before the first step.">Avant le premier pas.</h2>
- <p data-en="To take a step, a robot has to shift its weight onto one foot. What happens in that brief moment when the other foot leaves the ground?">Pour avancer, un robot doit transférer son poids sur un seul pied. Que se passe-t-il à l’instant où l’autre pied quitte le sol&nbsp;?</p>
- <p data-en="At K Robotics X, we study this transition in simulation using RoboParty’s open-source RP1 platform. Our next milestone is to repeat these tests on a physical prototype.">Chez K Robotics X, nous étudions cette transition en simulation à partir de la plateforme ouverte RP1 de RoboParty. Notre prochaine étape sera de reproduire ces essais sur un prototype physique.</p>
- </div>
+<section class="study" id="projet">
+<div class="eyebrow"><i></i><span data-en="Research programme">Programme de recherche</span></div>
+<div class="intro"><h2 data-en="What goes into a single step?">Que faut-il pour faire un pas&nbsp;?</h2>
+<p data-en="For a humanoid to walk, it must shift its weight, keep its balance on one foot, then stop under control. We’re studying that sequence on RoboParty’s open-source RP1 platform.">Pour marcher, un humanoïde doit transférer son poids, garder l’équilibre sur un pied, puis savoir s’arrêter. Nous étudions cette séquence sur la plateforme ouverte RP1 de RoboParty.</p></div>
+<div class="numbers">
+<div><strong>24</strong><span data-en="degrees of freedom">degrés de liberté</span></div>
+<div><strong>10</strong><span data-en="simulated scenarios">scénarios simulés</span></div>
+<div><strong data-en="4.28 m">4,28 m</strong><span data-en="in 8 seconds in one simulation">en 8 secondes lors d’un essai simulé</span></div>
+</div>
+<details><summary><span data-en="What the tests tell us">Ce que montrent les essais</span></summary>
+<div class="answer"><p data-en="At a target speed of 0.60 m/s, our model moved 4.28 m forward in eight seconds. At 0.30 m/s, it covered just 6.6 cm starting from rest and 2.18 m when already walking. We’re investigating this difference before physical testing.">Avec une consigne de 0,60 m/s, le modèle a avancé de 4,28 m en huit secondes. À 0,30 m/s, il a parcouru environ 6,6 cm depuis le repos, contre 2,18 m lorsqu’il marchait déjà. Nous cherchons à expliquer cet écart avant les essais physiques.</p>
+<p data-en="The figures come from individual trials on our MuJoCo test bench. The film is an artistic illustration. The next milestone is a physical prototype that can repeatedly start, walk and stop.">Ces mesures proviennent d’essais individuels sur notre banc MuJoCo. Le film illustre le principe du mouvement. Notre prochain jalon sera de reproduire le départ, la marche et l’arrêt sur un prototype physique.</p></div></details>
 </section>
-<section class="study" id="mouvement">
- <div class="stage">
-  <canvas width="760" height="810" aria-hidden="true"></canvas>
-  <div class="caption"><button id="run" aria-label="Pause"><svg aria-hidden="true"><use href="#pause"/></svg></button><span data-en="Illustration of the movement">Illustration du mouvement</span></div>
- </div>
- <div class="studyText">
-  <h2 data-en="Anatomy of a step.">Anatomie d’un pas.</h2>
-  <div class="steps">
-   <button data-phase="0" aria-pressed="false"><span>01</span><strong data-en="Balance">Équilibre</strong></button>
-   <button data-phase="1" aria-pressed="true"><span>02</span><strong data-en="Walking">Marche</strong></button>
-   <button data-phase="2" aria-pressed="false"><span>03</span><strong data-en="Stopping">Arrêt</strong></button>
-  </div>
-  <div aria-live="polite">
-   <p hidden data-en="Standing still requires constant adjustments. We study how the body stays balanced over both feet.">Même immobile, le corps effectue de petits ajustements. Nous étudions comment il maintient son équilibre sur ses deux appuis.</p>
-   <p data-en="As one leg carries the body, the other swings forward. We study how the hips, knees and ankles coordinate this handover.">Pendant qu’une jambe porte le corps, l’autre avance. Nous étudions comment les hanches, les genoux et les chevilles coordonnent ce passage.</p>
-   <p hidden data-en="When the walking command ends, the body still has momentum. We measure how far it travels before it regains a stable stance.">Quand la commande de marche cesse, le corps garde son élan. Nous mesurons la distance qu’il parcourt avant de retrouver une posture stable.</p>
-  </div>
- </div>
-</section>
-<section class="faq" id="questions">
- <h2>Questions</h2>
- <div>
-  <details><summary data-en="What is K–01?">Qu’est-ce que K–01&nbsp;?</summary><p data-en="K–01 is K Robotics X’s first humanoid robotics project. Our initial goal is to reproduce the 24 degrees of freedom of the open-source RoboParty RP1 and evaluate its gait.">K–01 est le premier projet de robotique humanoïde de K Robotics X. Notre premier objectif est de reproduire le RP1 de RoboParty dans sa configuration à 24 degrés de liberté et d’évaluer sa marche.</p><a href="https://github.com/Roboparty/RP1" rel="noopener" target="_blank" data-en="Explore the original RP1 project ↗">Consulter le projet RP1 d’origine ↗</a></details>
-  <details><summary data-en="Is the robot available?">Le robot est-il disponible&nbsp;?</summary><p data-en="K–01 is in the simulation phase. Physical trials are still ahead. We have no release date or pre-orders at this stage.">K–01 est en phase de simulation. Les essais physiques restent à réaliser. Aucune date de commercialisation ni précommande n’est annoncée.</p></details>
-  <details><summary data-en="Is this the final design?">Est-ce le design définitif&nbsp;?</summary><p data-en="The hand is a concept image created for K Robotics X. The animated figure illustrates the stages of a step. The final robot design remains under wraps.">La main est un visuel conceptuel créé pour K Robotics X. La silhouette animée illustre les étapes d’un pas. Le design final du robot reste confidentiel.</p></details>
- </div>
-</section>
+<section class="reach" id="participer">
+<div class="invitation"><div class="eyebrow"><i></i><span data-en="Join the project">Rejoindre le projet</span></div><h2 data-en="The next step starts with you.">Le prochain pas, avec vous.</h2><p id="reason"></p>
+<img src="hand.webp" loading="lazy" alt="" width="1672" height="941">
+</div>
+<div class="sheet">
+<div class="paths" role="group" aria-label="Contact">
+<a href="#investisseurs" data-kind="invest" data-en="Investors">Investisseurs</a>
+<a href="#clients" data-kind="client" data-en="Future clients">Futurs clients</a>
+<a href="#carrieres" data-kind="career" data-en="Careers">Carrières</a>
+</div>
+<h3 id="subject"></h3>
+<form id="lead" method="post">
+<div class="split"><label><span data-en="Full name">Nom complet</span><input name="name" autocomplete="name" required maxlength="90" pattern=".*\S.*"></label>
+<label><span data-en="Email">Adresse e-mail</span><input type="email" name="email" autocomplete="email" maxlength="254" required pattern="[^@ ]+@[^@ ]+\.[^@ ]+"></label></div>
+<label><span id="detailLabel"></span><input name="detail" maxlength="120" required pattern=".*\S.*"></label>
+<label><span id="messageLabel"></span><textarea name="message" rows="4" required minlength="10" maxlength="1600"></textarea></label>
+<div class="trap" aria-hidden="true"><input name="website" autocomplete="off" tabindex="-1" aria-label="Website"></div>
+<span class="micro" data-en="All fields are required. Please keep sensitive information out of your message.">Tous les champs sont requis. Ne transmettez aucune donnée sensible.</span>
+<label class="consent"><input type="checkbox" required name="consent"><span data-en="I agree that KIFWAT may process my information to respond to my request.">J’accepte que KIFWAT utilise mes informations pour répondre à ma demande.</span></label>
+<button type="button" class="privacyLink" data-en="How we use your data">Utilisation de vos données</button>
+<p id="offline" role="status" hidden></p>
+<button type="submit" class="pill send" disabled><span id="sendLabel"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<p id="error" role="alert"></p>
+</form>
+<section id="thanks" hidden tabindex="-1"><h3 data-en="Thank you. We received your message.">Merci, votre message est enregistré.</h3><p id="ref"></p><button id="again" class="join" data-en="Send another message">Envoyer un autre message</button></section>
+<noscript>Activez JavaScript pour afficher les formulaires et le lecteur vidéo.</noscript>
+</div></section>
 </main>
-<footer><a href="#accueil" class="brand"><img src="logo.svg" width="155" height="24" alt="K Robotics X"></a><small>© 2026 K Robotics X</small><a class="top" href="#accueil"><span data-en="Back to top">Retour en haut</span><svg aria-hidden="true"><use href="#down"/></svg></a></footer>
+<footer><a href="#accueil" class="brand"><img src="logo.svg" alt="K Robotics X" width="172" height="26"></a><span>© 2026 KIFWAT</span><button class="privacyLink" data-en="Privacy">Confidentialité</button><a href="#accueil" data-en="Back to top ↑">Retour en haut ↑</a></footer>
+<dialog id="movie" aria-label="Film K–01"><div class="bar"><span>K Robotics X &nbsp; / &nbsp; K–01</span><button class="close" data-en="Close ×">Fermer ×</button></div>
+<video controls playsinline preload="none" src="k01.mp4"><track kind="subtitles" srclang="en" label="English" src="en.vtt"></video>
+<div class="bar"><span data-en="Concept animation · Music only">Animation conceptuelle · Musique seule</span><a href="k01.mp4" data-en="Open video ↗">Ouvrir la vidéo ↗</a></div></dialog>
+<dialog id="privacy"><button class="close" data-en="Close ×">Fermer ×</button><h3 data-en="Your data">Vos données</h3>
+<p data-en="KIFWAT operates K Robotics X. With your consent, we use the information in this form only to respond to your enquiry or to review your unsolicited application. Without the required fields, we cannot process it.">KIFWAT porte K Robotics X. Avec votre consentement, nous utilisons les informations du formulaire uniquement pour répondre à votre demande ou étudier votre candidature spontanée. Les champs sont nécessaires à son traitement.</p>
+<p data-en="When submissions are enabled, the relevant KIFWAT team receives your message in a private Cloudflare storage space configured for the EU. Messages expire there after 90 days. GitHub Pages serves the website. Form submissions go directly to Cloudflare.">Lorsque l’envoi est disponible, l’équipe KIFWAT concernée reçoit votre message dans un espace privé Cloudflare configuré pour l’Union européenne. Les messages y expirent après 90 jours. GitHub Pages héberge le site. Le formulaire transmet les réponses directement à Cloudflare.</p>
+<p data-en="You may request access, correction, erasure, restriction or portability, or withdraw consent at any time using the link below. You may lodge a complaint with the French data protection authority (CNIL).">Pour accéder à vos données, les rectifier, les effacer, en limiter le traitement, demander leur portabilité ou retirer votre consentement à tout moment, utilisez le lien ci-dessous. Vous pouvez aussi saisir la CNIL.</p>
+<a class="join" href="#donnees" data-en="Exercise my rights →">Exercer mes droits →</a></dialog>
 </body></html>
