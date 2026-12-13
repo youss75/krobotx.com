@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040404">
+<title>K Robotics X — Le premier geste</title>
+<meta name="description" content="Découvrez K–01, le premier projet de robotique humanoïde de K Robotics X. Une recherche sur l’équilibre, la marche et l’arrêt.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="K Robotics X — Le premier geste">
+<meta property="og:description" content="K–01, un projet de robotique humanoïde.">
+<meta property="og:image" content="https://youss75.github.io/krobotx.com/hand.webp">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="preload" as="image" href="./hand.webp">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./site.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7.5 4.5 20 12 7.5 19.5Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></symbol>
+</defs></svg>
+<main>
+<section class="hero" id="accueil">
+ <div class="art"><img src="hand.webp" alt="" width="1672" height="941" fetchpriority="high"><i></i></div>
+ <header>
+  <a class="brand" href="#accueil"><img src="logo.svg" width="172" height="26" alt="K Robotics X"></a>
+  <nav id="nav" aria-label="Menu">
+   <a href="#projet" data-en="Project">Le projet</a>
+   <a href="#mouvement" data-en="Motion study">Le mouvement</a>
+   <a href="#questions" data-en="Questions">Questions</a>
+  </nav>
+  <div class="lang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+   <button lang="fr" aria-label="Français" aria-pressed="true">FR</button><span>/</span><button lang="en" aria-label="English" aria-pressed="false">EN</button>
+  </div>
+  <button class="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
+ </header>
+ <div class="intro">
+  <div class="label"><b></b><span data-en="Humanoid robotics">Robotique humanoïde</span></div>
+  <h1><span data-en="The first">Le premier</span><br><span data-en="gesture">geste</span><em>.</em></h1>
+  <p data-en="Meet K–01, our first humanoid research project. We’re starting with balance and the mechanics of walking.">Avec K–01, notre premier projet humanoïde, nous explorons les mécanismes de l’équilibre et de la marche.</p>
+  <a class="cta" href="#projet"><span data-en="Discover K–01">Découvrir K–01</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+ </div>
+ <div class="controls">
+ <button class="audio" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="audioText">Activer le son</span></button>
+ <a href="#mouvement" class="watch"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Explore motion">Voir le mouvement</span></a>
+ </div>
+</section>
+<section class="project" id="projet">
+ <div class="label"><b></b><span data-en="Project K–01">Projet K–01</span></div>
+ <div>
+ <h2 data-en="Before the first step.">Avant le premier pas.</h2>
+ <p data-en="To take a step, a robot has to shift its weight onto one foot. What happens in that brief moment when the other foot leaves the ground?">Pour avancer, un robot doit transférer son poids sur un seul pied. Que se passe-t-il à l’instant où l’autre pied quitte le sol&nbsp;?</p>
+ <p data-en="At K Robotics X, we study this transition in simulation using RoboParty’s open-source RP1 platform. Our next milestone is to repeat these tests on a physical prototype.">Chez K Robotics X, nous étudions cette transition en simulation à partir de la plateforme ouverte RP1 de RoboParty. Notre prochaine étape sera de reproduire ces essais sur un prototype physique.</p>
+ </div>
+</section>
+<section class="study" id="mouvement">
+ <div class="stage">
+  <canvas width="760" height="810" aria-hidden="true"></canvas>
+  <div class="caption"><button id="run" aria-label="Pause"><svg aria-hidden="true"><use href="#pause"/></svg></button><span data-en="Illustration of the movement">Illustration du mouvement</span></div>
+ </div>
+ <div class="studyText">
+  <h2 data-en="Anatomy of a step.">Anatomie d’un pas.</h2>
+  <div class="steps">
+   <button data-phase="0" aria-pressed="false"><span>01</span><strong data-en="Balance">Équilibre</strong></button>
+   <button data-phase="1" aria-pressed="true"><span>02</span><strong data-en="Walking">Marche</strong></button>
+   <button data-phase="2" aria-pressed="false"><span>03</span><strong data-en="Stopping">Arrêt</strong></button>
+  </div>
+  <div aria-live="polite">
+   <p hidden data-en="Standing still requires constant adjustments. We study how the body stays balanced over both feet.">Même immobile, le corps effectue de petits ajustements. Nous étudions comment il maintient son équilibre sur ses deux appuis.</p>
+   <p data-en="As one leg carries the body, the other swings forward. We study how the hips, knees and ankles coordinate this handover.">Pendant qu’une jambe porte le corps, l’autre avance. Nous étudions comment les hanches, les genoux et les chevilles coordonnent ce passage.</p>
+   <p hidden data-en="When the walking command ends, the body still has momentum. We measure how far it travels before it regains a stable stance.">Quand la commande de marche cesse, le corps garde son élan. Nous mesurons la distance qu’il parcourt avant de retrouver une posture stable.</p>
+  </div>
+ </div>
+</section>
+<section class="faq" id="questions">
+ <h2>Questions</h2>
+ <div>
+  <details><summary data-en="What is K–01?">Qu’est-ce que K–01&nbsp;?</summary><p data-en="K–01 is K Robotics X’s first humanoid robotics project. Our initial goal is to reproduce the 24 degrees of freedom of the open-source RoboParty RP1 and evaluate its gait.">K–01 est le premier projet de robotique humanoïde de K Robotics X. Notre premier objectif est de reproduire le RP1 de RoboParty dans sa configuration à 24 degrés de liberté et d’évaluer sa marche.</p><a href="https://github.com/Roboparty/RP1" rel="noopener" target="_blank" data-en="Explore the original RP1 project ↗">Consulter le projet RP1 d’origine ↗</a></details>
+  <details><summary data-en="Is the robot available?">Le robot est-il disponible&nbsp;?</summary><p data-en="K–01 is in the simulation phase. Physical trials are still ahead. We have no release date or pre-orders at this stage.">K–01 est en phase de simulation. Les essais physiques restent à réaliser. Aucune date de commercialisation ni précommande n’est annoncée.</p></details>
+  <details><summary data-en="Is this the final design?">Est-ce le design définitif&nbsp;?</summary><p data-en="The hand is a concept image created for K Robotics X. The animated figure illustrates the stages of a step. The final robot design remains under wraps.">La main est un visuel conceptuel créé pour K Robotics X. La silhouette animée illustre les étapes d’un pas. Le design final du robot reste confidentiel.</p></details>
+ </div>
+</section>
+</main>
+<footer><a href="#accueil" class="brand"><img src="logo.svg" width="155" height="24" alt="K Robotics X"></a><small>© 2026 K Robotics X</small><a class="top" href="#accueil"><span data-en="Back to top">Retour en haut</span><svg aria-hidden="true"><use href="#down"/></svg></a></footer>
+</body></html>
